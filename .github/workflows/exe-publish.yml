@@ -22,9 +22,8 @@ jobs:
       - name: Set up Python
         run: uv python install
 
-      - name: Install dependencies
-        run: |
-          uv sync --all-extras --dev
+      - name: Install project and build dependencies
+        run: uv sync --locked --dev
 
       - name: Get commit SHA
         id: commit_sha
@@ -33,7 +32,10 @@ jobs:
 
       - name: Build with PyInstaller
         run: |
-          uv run pyinstaller --onefile --icon=NONE --name modpack-changelogger-${{github.event.release.tag_name}} modpack_changelogger/__main__.py
+          uv run --locked pyinstaller --onefile --icon=NONE --paths src --name modpack-changelogger-${{ github.event.release.tag_name }} src/modpack_changelogger/__main__.py
+
+      - name: Smoke test executable
+        run: .\dist\modpack-changelogger-${{ github.event.release.tag_name }}.exe --version
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7

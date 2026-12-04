@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "command": [
+    "python",
+    "cli_wrapper.py",
+    "-o",
+    "/home/tbmag/code/Thunder/bin/1.20.1/0.3.2/Thunder-0.3.2+fabric-1.20.1.mrpack",
+    "-n",
+    "/home/tbmag/code/Thunder/bin/1.20.1/2.0.4/Thunder-2.0.4+fabric-1.20.1.mrpack"
+  ],
+  "lang": "python",
+  "runtime": "/usr/bin/python",
+  "base": ".",
+  "wall": 0.8359145439999338,
+  "hotspots": [
+    {
+      "id": "cli_wrapper.py:main",
+      "file": "cli_wrapper.py",
+      "line": 90,
+      "end_line": 92,
+      "name": "main",
+      "qualname": "main",
+      "module": "__main__",
+      "kind": "function",
+      "ncalls": 1,
+      "tottime": 9.638e-6,
+      "cumtime": 0.32099140000000004,
+      "share": 0.38400025732776993,
+      "self_share": 0.000011529886720096071,
+      "portability": 0.9,
+      "score": 0.3456002315949929,
+      "blockers": [],
+      "warnings": [
+        "calls cli, they get ported together with it",
+        "missing type hints, types are inferred from recorded calls"
+      ],
+      "params": [],
+      "returns": null,
+      "source": "def main():\n    \"\"\"Entrypoint used by module execution and bundled executables.\"\"\"\n    cli()",
+      "calls": [
+        "cli"
+      ],
+      "covered_by": null,
+      "owner": null,
+      "records": {}
+    },
+    {
+      "id": "cli_wrapper.py:cli",
+      "file": "cli_wrapper.py",
+      "line": 29,
+      "end_line": 77,
+      "name": "cli",
+      "qualname": "cli",
+      "module": "__main__",
+      "kind": "function",
+      "ncalls": 1,
+      "tottime": 0.000086563,
+      "cumtime": 0.31171247500000004,
+      "share": 0.3728999300675222,
+      "self_share": 0.00010355484375925258,
+      "portability": 0.9,
+      "score": 0.0,
+      "blockers": [],
+      "warnings": [
+        "calls handle_error, they get ported together with it",
+        "missing type hints, types are inferred from recorded calls"
+      ],
+      "params": [
+        {
+          "name": "ctx",
+          "annotation": null,
+          "default": null,
+          "kwonly": false,
+          "splat": false
+        },
+        {
+          "name": "version",
+          "annotation": null,
+          "default": null,
+          "kwonly": false,
+          "splat": false
+        },
+        {
+          "name": "old",
+          "annotation": null,
+          "default": null,
+          "kwonly": false,
+          "splat": false
+        },
+        {
+          "name": "new",
+          "annotation": null,
+          "default": null,
+          "kwonly": false,
+          "splat": false
+        },
+        {
+          "name": "config",
+          "annotation": null,
+          "default": null,
+          "kwonly": false,
+          "splat": false
+        },
+        {
+          "name": "file",
+          "annotation": null,
+          "default": null,
+          "kwonly": false,
+          "splat": false
+        }
+      ],
+      "returns": null,
+      "source": "@click.group(invoke_without_command=True, context_settings=CONTEXT_SETTINGS)\n@click.option(\"-v\", \"--version\", is_flag=True, help=\"Show the version and exit\")\n@click.option(\"-o\", \"--old\", help=\"First pack to compare\")\n@click.option(\"-n\", \"--new\", help=\"The pack to compare against\")\n@click.option(\"-c\", \"--config\", help=\"Use a config file\")\n@click.option(\"-f\", \"--file\", help=\"Specify the output file for the changelog\")\n@click.pass_context\ndef cli(ctx, version, old, new, config, file):\n    \"\"\"CLI wrapper for Modpack Changelogger.\"\"\"\n    if ctx.invoked_subcommand is not None:\n        return\n\n    if version:\n        click.echo(f\"Modpack Changelogger {__version__}\")\n        return\n\n    # Show help and exit if no arguments are provided\n    if not any([old, new, config, file]):\n        click.echo(ctx.get_help())\n        ctx.exit(0)\n\n    if not (old and new):\n        raise click.UsageError(\n            \"Provide both --old and --new modpacks for comparison\",\n        )\n\n    try:\n        generate_changelog(old, new, config, file)\n        click.secho(f\"Changelog successfully generated in '{file}'.\", fg=\"green\")\n    except FileNotFoundError as error:\n        handle_error(error)\n    except PermissionError as error:\n        handle_error(error)\n    except (\n        TimeoutError,\n        aiohttp.ClientConnectionError,\n        aiohttp.ClientResponseError,\n    ) as error:\n        handle_error(\n            error,\n            \"Unable to connect to the API. This could be due to internet connection issues, API downtime, or incorrect URLs. Please verify and try again.\",\n        )\n    except (\n        UnsupportedModpackFormatError,\n        DifferentModpackFormatError,\n        ModpackFormatError,\n        ConfigValidationError,\n    ) as error:\n        handle_error(error, str(error))",
+      "calls": [
+        "handle_error"
+      ],
+      "covered_by": "cli_wrapper.py:main",
+      "owner": null,
+      "records": {}
+    }
+  ],
+  "ports": {},
+  "bench": null
+}

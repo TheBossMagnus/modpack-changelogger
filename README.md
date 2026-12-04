@@ -10,7 +10,7 @@
 - **Accurate Modpack Comparison:**  
   Instantly see which mods, resource packs, or files were added, removed, or changed between two modpacks.
 - **Minecraft & Modloader Awareness:**  
-  Detects changes in Minecraft version, modloaders, configs file and scirpts.
+  Detects changes in Minecraft version, modloaders, config files, and scripts.
 - **Customizable Markdown Output:**  
   Generates a detailed changelog in Markdown, with multiple [output styles](https://github.com/TheBossMagnus/modpack-changelogger/wiki/Configuration#format-section).
 - **Configurable:**  
@@ -25,7 +25,12 @@
 
 ## Installation
 
-**With pip (recommended):**
+**Install the command-line tool with uv:**
+```bash
+uv tool install modpack-changelogger
+```
+
+**Or with pip:**
 ```bash
 pip install modpack-changelogger
 ```
@@ -84,3 +89,19 @@ from modpack_changelogger import generate_changelog
 generate_changelog("old_pack.mrpack", "new_pack.mrpack", "config.json", "output.md")
 ```
 
+The package requires Python 3.15 or newer. `generate_changelog` is also available
+when the package is installed in your application's environment.
+
+## Development
+
+The repository pins Python 3.15 in `.python-version`. Install uv, then run:
+
+```bash
+uv python install
+uv sync --locked --dev
+uv run --locked pytest
+uv build
+```
+
+The Windows executable is built from the same package entry point with PyInstaller
+in GitHub Actions.

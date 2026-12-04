@@ -7,8 +7,6 @@ import sys
 
 import pytest
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-
 from modpack_changelogger import generate_changelog  # pylint:disable=C0413
 
 OLD_PACK = "test/packs/old.mrpack"
